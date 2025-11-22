@@ -101,6 +101,23 @@ function PropertyDetail() {
               </svg>
             </a>
           </div>
+
+          {property.units && property.units.length > 0 && (
+            <div>
+              <h2 className="text-lg font-semibold text-gray-800 mb-2">Units</h2>
+              <div className="space-y-2">
+                {property.units.map((unit) => (
+                  <Link
+                    key={unit.id}
+                    to={`/properties/${property.id}/units/${unit.id}`}
+                    className="block text-blue-600 hover:text-blue-800 underline"
+                  >
+                    Unit {unit.unit_name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </Layout>
